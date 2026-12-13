@@ -17,7 +17,7 @@
           fel2: 'Potatis är mest stärkelse. Stärkelse är en kolhydrat som ger energi.' },
         { q: 'Du äter en äggvita. Vilket näringsämne är den rik på?',
           svar: ['Protein', 'Fett', 'Kolhydrater'], ratt: 0,
-          bra: 'Rätt! Ägg är rik på protein. Proteinet bygger upp kroppens celler och muskler.',
+          bra: 'Rätt! Äggvitan är rik på protein. Proteinet bygger upp kroppens celler och muskler.',
           fel2: 'Äggvitan är nästan bara protein. Protein bygger och reparerar kroppens celler.' },
         { q: 'Du brer smör på mackan. Vad är smör mest av?',
           svar: ['Fett', 'Protein', 'Kolhydrater'], ratt: 0,

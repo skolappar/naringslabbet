@@ -48,7 +48,8 @@ function rita(w, h) {
 
 function text(t, x, y, storlek, farg, justering) {
   ctx.fillStyle = farg || '#2C2A26';
-  ctx.font = '700 ' + Math.round(storlek) + 'px system-ui, sans-serif';
+  /* never smaller than 12 px, so the labels can be read on a phone too */
+  ctx.font = '700 ' + Math.round(Math.max(12, storlek)) + 'px system-ui, sans-serif';
   ctx.textAlign = justering || 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText(t, x, y);
@@ -128,13 +129,14 @@ function ritaKropp(w, h) {
 
   /* höger: tre små rutor med vad näringsämnet gör */
   const bx = w * 0.74, bw2 = Math.min(w * 0.20, 180), bh2 = Math.min(h * 0.16, 76);
-  const rader = [['kolhydrater ger energi'], ['protein bygger celler'], ['fett lagrar energi']];
+  /* bara namnen: vad de gör är just det frågorna på nivån frågar efter */
+  const rader = [['kolhydrater'], ['protein'], ['fett']];
   rader.forEach(function (r, k) {
     const y = h * 0.30 + k * (bh2 + 14);
     ctx.fillStyle = 'rgba(255,255,255,.72)';
     ctx.beginPath(); ctx.roundRect(bx - bw2 / 2, y, bw2, bh2, 12); ctx.fill();
     ctx.strokeStyle = '#E2D8C8'; ctx.lineWidth = 2; ctx.stroke();
-    text(r[1], bx, y + bh2 * 0.55, Math.min(w * 0.018, 15), '#3B3227');
+    text(r[0], bx, y + bh2 * 0.55, Math.min(w * 0.018, 15), '#3B3227');
   });
   text('Vad gör näringsämnena?', w / 2, h * 0.075, Math.min(w * 0.028, 22), '#2C2A26');
 }
@@ -196,7 +198,13 @@ function startaBild(tyst) {
   kk.className = '';
   const rad = $('#svar');
   rad.innerHTML = '';
-  u.svar.forEach(function (text, k) {
+  /* the cards in a new order every time: in data.js the right answer is often the first */
+  const ordning = u.svar.map(function (_, k) { return k; });
+  for (let j = ordning.length - 1; j > 0; j--) {
+    const r = Math.floor(Math.random() * (j + 1)); const t = ordning[j]; ordning[j] = ordning[r]; ordning[r] = t;
+  }
+  ordning.forEach(function (k) {
+    const text = u.svar[k];
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'svar';
@@ -266,6 +274,7 @@ function tryck(k, b) {
 /* Nästa: rösten får läsa klart förklaringen tills eleven trycker. Ingen klocka går vidare. */
 function visaNasta() {
   $('#nastarad').hidden = false;
+  layout(); /* the Next row takes room from the scene: draw it again at its new size */
   layout();
   $('#nasta').scrollIntoView({ block: 'nearest' });
 }

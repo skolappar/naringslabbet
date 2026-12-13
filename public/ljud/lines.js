@@ -8,7 +8,6 @@ window.__ROST = {
  "Rätt! Potatis består mest av stärkelse, som är en kolhydrat. Kolhydrater ger kroppen energi.": "245f4f56bf",
  "Potatis är mest stärkelse. Stärkelse är en kolhydrat som ger energi.": "288a3950d7",
  "Du äter en äggvita. Vilket näringsämne är den rik på?": "763903d3c0",
- "Rätt! Ägg är rik på protein. Proteinet bygger upp kroppens celler och muskler.": "d922d920d8",
  "Äggvitan är nästan bara protein. Protein bygger och reparerar kroppens celler.": "d5a82cae74",
  "Du brer smör på mackan. Vad är smör mest av?": "dba205734e",
  "Rätt! Smör innehåller mycket fett. Fett ger mycket energi och lagras i kroppen.": "992598d278",
@@ -52,5 +51,6 @@ window.__ROST = {
  "Essentiella aminosyror måste komma från maten. Kroppen kan inte tillverka dem själv.": "46f8ccc472",
  "En idrottare äter pasta före loppet. Varför?": "52f0c21c1d",
  "Rätt! Kolhydraterna omvandlas till socker som lagras i musklerna. Det räcker för en hård ansträngning.": "24a49ab9e1",
- "Kolhydraterna lagras som socker i musklerna och ger energi under loppet.": "5fa1f05bf7"
+ "Kolhydraterna lagras som socker i musklerna och ger energi under loppet.": "5fa1f05bf7",
+ "Rätt! Äggvitan är rik på protein. Proteinet bygger upp kroppens celler och muskler.": "01fb952245"
 };
